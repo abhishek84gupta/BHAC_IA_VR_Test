@@ -1,0 +1,18 @@
+---
+- name: Basic Remediation Test
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  tasks:
+    - name: Starting remediation
+      ansible.builtin.debug:
+        msg: "Remediation started. Please wait..."
+
+    - name: Wait for remediation to complete
+      ansible.builtin.pause:
+        seconds: 10
+
+    - name: Remediation successful
+      ansible.builtin.debug:
+        msg: "SUCCESS: Remediation successfully completed!"
